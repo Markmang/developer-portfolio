@@ -1,0 +1,1 @@
+(function(){const R=window.PortfolioRenderer;R.skills();R.services();R.projects('featured-projects-container',true);R.experience();R.socials();window.PortfolioNavigation.init();window.PortfolioAnimations.init();document.getElementById('current-year').textContent=new Date().getFullYear()}());

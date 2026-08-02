@@ -1,0 +1,1 @@
+window.PortfolioUtils={byId:(id)=>document.getElementById(id),create:(tag,className,html='')=>{const node=document.createElement(tag);node.className=className;node.innerHTML=html;return node},external:(url)=>url&&url!=='#'?url:'#'};

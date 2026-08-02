@@ -1,0 +1,11 @@
+(function(){
+  const {byId,create,external}=window.PortfolioUtils;
+  const badges=(items)=>`<ul class="badges">${items.map(item=>`<li>${item}</li>`).join('')}</ul>`;
+  window.PortfolioRenderer={
+    skills(target='skills-container'){const el=byId(target);if(!el)return;window.portfolioSkills.forEach(item=>el.append(create('article','skill-group reveal is-visible',`<h3>${item.category}</h3><ul>${item.items.map(skill=>`<li>${skill}</li>`).join('')}</ul>`)))},
+    services(){const el=byId('services-container');if(!el)return;window.portfolioServices.forEach(item=>el.append(create('article','service-card reveal is-visible',`<span class="card-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.description}</p><span class="card-arrow">↗</span>`)))},
+    projects(target,featuredOnly=false){const el=byId(target);if(!el)return;window.portfolioProjects.filter(p=>!featuredOnly||p.featured).forEach(p=>{const actions=[`<a href="projects/${p.id}.html">Details →</a>`];if(p.github)actions.push(`<a href="${external(p.github)}" target="_blank" rel="noopener">GitHub ↗</a>`);if(p.demo)actions.push(`<a href="${external(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`);el.append(create('article','project-card reveal is-visible',`<img src="${p.thumbnail}" alt="${p.title} project screenshot" loading="lazy"><div class="project-content"><p class="project-number">${p.category}</p><h3>${p.title}</h3><p>${p.shortDescription}</p>${badges(p.technologies)}<div class="project-actions">${actions.join('')}</div></div>`))})},
+    experience(){const el=byId('experience-container');if(!el)return;window.portfolioExperience.forEach(item=>el.append(create('li','timeline-item reveal is-visible',`<p>${item.period}</p><div><h3>${item.role}</h3><strong>${item.organisation}</strong><p>${item.description}</p></div>`)))},
+    socials(){const el=byId('socials-container');if(!el)return;window.portfolioSocials.forEach(item=>{const link=create('a','social-link',`<span>${item.icon}</span><p>${item.label}<b>${item.value}</b><small>${item.helper}</small></p><i>↗</i>`);link.href=external(item.url);if(item.download)link.setAttribute('download','Udeagha-Mark-Mang-CV.pdf');if(/^https?:/.test(item.url)){link.target='_blank';link.rel='noopener'}el.append(link)})}
+  };
+}());
